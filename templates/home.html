@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}الرئيسية{% endblock %}
+{% block body %}
+<div class="card">
+  <h1>أهلاً بك في {{ site }}</h1>
+  <p>قدّم على القبول، شاهد شرح الدخول، وتابع حالة طلبك بكل سهولة.</p>
+  <a class="btn" href="{{ url_for('apply') }}">قدّم الآن</a>
+  <a class="btn" href="{{ url_for('howto') }}">كيف أدخل؟</a>
+</div>
+<div class="card">
+  <h2>الإدارة</h2>
+  <div class="grid">
+    {% for k, s in staff_list.items() %}
+    <div class="leader"><b>{{ s.name }}</b>{{ s.role }}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

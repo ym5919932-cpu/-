@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block title %}لوحة الإدارة{% endblock %}
+{% block body %}
+<div class="card">
+  <h1>أهلاً {{ me.name }} <small style="color:var(--mut);font-size:16px">({{ me.role }})</small></h1>
+  <div class="grid">
+    <div class="stat"><b>{{ stats.apps }}</b>كل التقديمات</div>
+    <div class="stat"><b>{{ stats.pending }}</b>قيد المراجعة</div>
+    <div class="stat"><b>{{ stats.accepted }}</b>مقبول</div>
+  </div>
+</div>
+
+{% macro actions(kind, r, yes, no) %}
+<form method="post" action="{{ url_for('decide', kind=kind, rid=r.id) }}" style="display:inline">
+  <button class="btn ok sm" name="status" value="{{ yes }}">{{ yes }}</button>
+  <button class="btn no sm" name="status" value="{{ no }}">{{ no }}</button>
+</form>
+{% if me.role == 'الحاكم' %}
+<form method="post" action="{{ url_for('delete', kind=kind, rid=r.id) }}" style="display:inline" onsubmit="return confirm('حذف الطلب؟')">
+  <button class="btn sm" style="background:#444;color:#fff">حذف</button>
+</form>
+{% endif %}
+{% endmacro %}
+
+<div class="card"><h2>طلبات التقديم</h2><div class="table-wrap">
+<table><tr><th>#</th><th>الاسم</th><th>ديسكورد</th><th>العمر</th><th>النبذة</th><th>الحالة</th><th>إجراء</th></tr>
+{% for a in apps_ %}
+<tr><td>{{ a.id }}</td><td>{{ a.name }}</td><td>{{ a.discord }}</td><td>{{ a.age }}</td><td>{{ a.about }}</td>
+<td><span class="tag">{{ a.status }}</span>{% if a.decided_by %}<br><small>{{ a.decided_by }}</small>{% endif %}</td>
+<td>{{ actions('applications', a, 'مقبول', 'مرفوض') }}</td></tr>
+{% else %}<tr><td colspan="7">لا توجد طلبات</td></tr>{% endfor %}
+</table></div></div>
+
+<a class="btn" href="{{ url_for('logout') }}">تسجيل خروج</a>
+{% endblock %}
