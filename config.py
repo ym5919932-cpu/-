@@ -6,7 +6,7 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "غيّر-هذا-المفتاح")
 DB_PATH = os.environ.get("DB_PATH", "barq.db")
 
 # رابط Webhook من ديسكورد (اختياري) لإشعارات الطلبات
-DISCORD_WEBHOOK = os.environ.get("DISCORD_WEBHOOK", "")
+DISCORD_WEBHOOK = os.environ.get("DISCORD_WEBHOOK", "https://discord.com/api/webhooks/1580551054976749659/2L2ajqs_LpEJcglq99zJ8YhTEKTKaaafKmksPxwB_3O9dmtXKCykhV7dUEugxlAMUymO")
 
 # الإدارة: اسم الدخول -> (الاسم الظاهر، الرتبة، كلمة السر)
 # غيّر كلمات السر قبل النشر!
@@ -21,4 +21,4 @@ DISCORD_INVITE = os.environ.get("DISCORD_INVITE", "https://discord.gg/cxx")
 
 # فيديو شرح الدخول: ضع رابط التضمين من يوتيوب (مثال: https://www.youtube.com/embed/XXXXXXXX)
 # أو رابط ملف mp4 مباشر، أو اتركه فارغاً وسيظهر مكان الفيديو فاضي
-HOWTO_VIDEO = os.environ.get("HOWTO_VIDEO", "")
+HOWTO_VIDEO = os.environ.get("HOWTO_VIDEO", "https://www.tiktok.com/@mt_518_rt/video/7713815083402480916")
